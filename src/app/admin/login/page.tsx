@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import React, { useEffect } from "react";
-import { useAuth } from "@/context/auth-provider";
-import { useRouter } from "next/navigation";
-import { AdminDashboardLayout } from "../admin-dashboard-layout";
-import { getFirestore, doc, setDoc, getDoc } from "firebase/firestore";
-import { app } from "../../../services/firebaseConfig";
-import { LoginForm } from "@/components/login-form";
+import React, { useEffect } from 'react';
+import { useAuth } from '@/context/auth-provider';
+import { useRouter } from 'next/navigation';
+import { AdminDashboardLayout } from '../admin-dashboard-layout';
+import { getFirestore, doc, setDoc, getDoc } from 'firebase/firestore';
+import { app } from '../../../services/firebaseConfig';
+import { LoginForm } from '@/components/login-form';
 
 const AdminLoginPage: React.FC = () => {
   const { googleSignIn, user, emailPwSignIn } = useAuth();
@@ -18,14 +18,14 @@ const AdminLoginPage: React.FC = () => {
       // Check if the user has an admin role
       const verifyUserRole = async () => {
         try {
-          const userRef = doc(db, "users", user.uid);
+          const userRef = doc(db, 'users', user.uid);
           const userDoc = await getDoc(userRef);
 
           if (userDoc.exists()) {
             const userData = userDoc.data();
-            if (userData.role !== "admin") {
-              alert("Access denied. You do not have admin privileges.");
-              router.push("/admin/login");
+            if (userData.role !== 'admin') {
+              alert('Access denied. You do not have admin privileges.');
+              router.push('/admin/login');
               return;
             }
           } else {
@@ -36,19 +36,16 @@ const AdminLoginPage: React.FC = () => {
                 email: user.email,
                 displayName: user.displayName,
                 lastLogin: new Date().toISOString(),
-                role: "user", // Default role as 'user'
+                role: 'user', // Default role as 'user'
               },
-              { merge: true }
+              { merge: true },
             );
           }
 
-          console.log("User document verified/updated");
-          router.push("/admin/dashboard");
+          console.log('User document verified/updated');
+          router.push('/admin/dashboard');
         } catch (error) {
-          console.error(
-            "Error verifying user role or updating document:",
-            error
-          );
+          console.error('Error verifying user role or updating document:', error);
         }
       };
 
@@ -59,9 +56,7 @@ const AdminLoginPage: React.FC = () => {
   return (
     <AdminDashboardLayout>
       <div className="flex flex-col items-center justify-center h-screen bg-white dark:bg-gray-900">
-        <h1 className="text-3xl font-bold mb-4 text-black dark:text-white">
-          Admin Login
-        </h1>
+        <h1 className="text-3xl font-bold mb-4 text-black dark:text-white">Admin Login</h1>
         <LoginForm
           onClickLoginWithGoogle={googleSignIn}
           onClickLogin={async (email, pw) => {

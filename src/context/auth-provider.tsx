@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { auth } from "@/services/firebaseConfig";
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { auth } from '@/services/firebaseConfig';
 import {
   GoogleAuthProvider,
   signInWithEmailAndPassword,
@@ -9,10 +9,10 @@ import {
   signInWithPopup,
   signOut,
   User,
-} from "firebase/auth";
-import { getFirestore, doc, getDoc } from "firebase/firestore";
-import { useRouter } from "next/navigation";
-import { app } from "@/services/firebaseConfig";
+} from 'firebase/auth';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { useRouter } from 'next/navigation';
+import { app } from '@/services/firebaseConfig';
 
 const AuthContext = createContext<{
   user: User | null;
@@ -29,7 +29,7 @@ const AuthContext = createContext<{
 });
 
 export const AuthProvider = ({ children }: { children: any }) => {
-  const protectedRoutes = ["/admin"];
+  const protectedRoutes = ['/admin'];
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const db = getFirestore(app);
@@ -40,16 +40,16 @@ export const AuthProvider = ({ children }: { children: any }) => {
       const result = await signInWithPopup(auth, provider);
       setUser(result.user);
     } catch (error) {
-      console.error("Error signing in:", error);
+      console.error('Error signing in:', error);
     }
   };
   const emailPwSignIn = async (email: string, password: string) => {
     try {
       const result = await signInWithEmailAndPassword(auth, email, password);
       setUser(result.user);
-      console.log("Signed in with email and password:", result.user);
+      console.log('Signed in with email and password:', result.user);
     } catch (error) {
-      console.error("Error signing in:", error);
+      console.error('Error signing in:', error);
     }
   };
 
@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }: { children: any }) => {
 
   const redirectToLogin = () => {
     const foundProtectedRoutes = protectedRoutes.filter((route) =>
-      window.location.pathname.includes(route)
+      window.location.pathname.includes(route),
     );
     if (foundProtectedRoutes.length > 0) {
       //router.push("/admin/login");
@@ -70,14 +70,14 @@ export const AuthProvider = ({ children }: { children: any }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (authUser) => {
       if (authUser) {
-        const userRef = doc(db, "users", authUser.uid);
+        const userRef = doc(db, 'users', authUser.uid);
         const userDoc = await getDoc(userRef);
 
         if (userDoc.exists()) {
           const userData = userDoc.data();
-          if (userData.role !== "admin") {
-            alert("Access denied. You do not have admin privileges.");
-            router.push("/admin/login");
+          if (userData.role !== 'admin') {
+            alert('Access denied. You do not have admin privileges.');
+            router.push('/admin/login');
             await logOut();
             return;
           }
@@ -93,9 +93,7 @@ export const AuthProvider = ({ children }: { children: any }) => {
   }, [db, router]);
 
   return (
-    <AuthContext.Provider
-      value={{ user, googleSignIn, logOut, redirectToLogin, emailPwSignIn }}
-    >
+    <AuthContext.Provider value={{ user, googleSignIn, logOut, redirectToLogin, emailPwSignIn }}>
       {children}
     </AuthContext.Provider>
   );

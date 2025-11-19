@@ -1,24 +1,21 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
+import { useEffect } from 'react';
 // import { AdminDashboardLayout } from "@/app/admin/admin-dashboard-layout";
-import { useRouter } from "next/navigation";
-import dynamic from "next/dynamic";
+import { useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 
 const AdminDashboardLayout = dynamic(
-  () =>
-    import("@/app/admin/admin-dashboard-layout").then(
-      (mod) => mod.AdminDashboardLayout
-    ),
-  { ssr: false }
+  () => import('@/app/admin/admin-dashboard-layout').then((mod) => mod.AdminDashboardLayout),
+  { ssr: false },
 );
 
 export default function RedirectToDashboard() {
-  console.log("Redirecting page");
+  console.log('Redirecting page');
 
   const router = useRouter();
   useEffect(() => {
-    router.push("/admin/dashboard");
+    router.push('/admin/dashboard');
   }, []);
 
   return (
